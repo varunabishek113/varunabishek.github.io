@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="I have not deployed a million-sensor production cluster yet, so I am not going to pretend I have battle scars from scaling one at 3 AM. What I have done while studying how TimescaleDB and InfluxDB work is examine the exact schema mistakes that trip beginners up the moment they …" />
+<meta name="keywords" content="Data Engineering, Databases, schema-design, timescaledb, influxdb">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="Designing Your First Time-Series Schema Without Making Rookie Mistakes"/>
+  <meta property="og:description" content="I have not deployed a million-sensor production cluster yet, so I am not going to pretend I have battle scars from scaling one at 3 AM. What I have done while studying how TimescaleDB and InfluxDB work is examine the exact schema mistakes that trip beginners up the moment they …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/designing-your-first-time-series-schema-without-making-rookie-mistakes.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-12 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="Data Engineering"/>
+  <meta property="article:tag" content="Data Engineering"/>
+  <meta property="article:tag" content="Databases"/>
+  <meta property="article:tag" content="schema-design"/>
+  <meta property="article:tag" content="timescaledb"/>
+  <meta property="article:tag" content="influxdb"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; Designing Your First Time-Series Schema Without Making Rookie Mistakes</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="designing-your-first-time-series-schema-without-making-rookie-mistakes">Designing Your First Time-Series Schema Without Making Rookie Mistakes</h1>
+    <p>
+      Posted on Sat 12 December 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/data-engineering.html">Data Engineering</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>I have not deployed a million-sensor production cluster yet, so I am not going to pretend I have battle scars from scaling one at 3 AM.</p>
+<p>What I <em>have</em> done while studying how TimescaleDB and InfluxDB work is examine the exact schema mistakes that trip beginners up the moment they move past a 100-row tutorial. If you design a time-series table the same way you design a normal CRUD table, your queries will crawl no matter which engine you install.</p>
+<h2>Mistake #1: Mixing up tags and fields</h2>
+<p>Every time-series data model divides columns into indexed metadata used for filtering and unindexed raw numbers used for math.</p>
+<p><strong>Tags (Indexed)</strong> — Low-to-medium cardinality labels you put inside a <code>WHERE</code> or <code>GROUP BY</code> clause, such as <code>device_id</code>, <code>city</code>, or <code>sensor_type</code>.</p>
+<p><strong>Fields (Unindexed)</strong> — The actual numerical measurements you average, sum, or plot, such as <code>temperature = 28.4</code> or <code>memory_mb = 4096</code>.</p>
+<p>The classic rookie mistake is putting a continuously changing floating-point number (like <code>temperature</code>) into an indexed tag column. You will generate millions of useless index entries and destroy write throughput.</p>
+<h2>Mistake #2: Ignoring chunk sizing in TimescaleDB</h2>
+<p>When you create a hypertable, TimescaleDB asks for a chunk time interval (which defaults to 7 days). If your sensors emit 10 rows per minute, 7 days per chunk works fine. If your system ingests 50 million rows per day, a 7-day chunk balloons to 350 million rows—far too large for its B-tree indexes to fit inside RAM.</p>
+<p>A standard sizing guideline documented by Tiger Data is choosing a chunk interval so that the active chunk's indexes occupy <strong>no more than 25% of your server's available RAM</strong>, leaving plenty of headroom for query execution and caching.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">create_hypertable</span><span class="p">(</span>
+<span class="w">    </span><span class="s1">&#39;device_telemetry&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">by_range</span><span class="p">(</span><span class="s1">&#39;recorded_at&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">&#39;1 day&#39;</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<h2>Mistake #3: Waiting until disk is full to set lifecycle policies</h2>
+<p>Do not wait until your server disk hits 99% full to think about data retention. Right after creating your table, configure two automated background policies:</p>
+<ul>
+<li><strong>Compression policy</strong> — Convert chunks older than 7 days into compressed columnar storage so historical data takes up up to 90% less disk space.</li>
+<li><strong>Retention policy</strong> — Automatically drop raw second-by-second chunks older than 90 days once your continuous aggregate has already saved the hourly summaries.</li>
+</ul>
+<h2>Mistake #4: Putting unbounded IDs into tag columns</h2>
+<p>Never place unbounded, high-cardinality values—such as a random UUID per HTTP request, a raw user email address, or a full error stack trace—into an indexed tag column. Keep tags restricted to bounded categories (regions, device models, HTTP status codes) and store unique request IDs or payloads as unindexed fields.</p>
+<h2>Mistake #5: Querying raw rows for live dashboards</h2>
+<p>If you know your frontend chart always displays 1-hour averages over the last 30 days, do not force the database to scan millions of raw 1-second rows every time a user refreshes the page.</p>
+<blockquote>
+<p>Build a continuous aggregate in TimescaleDB or a scheduled downsampling query in InfluxDB so your API reads pre-computed time buckets in milliseconds instead of rescanning raw history.</p>
+</blockquote>
+<p>If you want to practice this hands-on on a standard laptop with 8 GB of RAM, spin up TimescaleDB in Docker, generate 5 million synthetic sensor rows with a short Python script, and compare <code>EXPLAIN ANALYZE</code> query latency before and after enabling chunk compression and a continuous aggregate.</p>
+<hr>
+<h3>Verification &amp; Sources (Not for Publishing)</h3>
+<ul>
+<li><strong>Chunk Sizing &amp; Memory Rule (25% RAM):</strong> Tiger Data Documentation — <em>Best Practices for Sizing Chunks</em> (2025/2026).</li>
+<li><strong>Tags vs. Fields &amp; Cardinality Hygiene:</strong> InfluxData Documentation — <em>Schema Design and Data Layout Best Practices</em> (2026).</li>
+</ul>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/data-engineering.html">Data Engineering</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/databases.html">Databases</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/schema-design.html">schema-design</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/timescaledb.html">timescaledb</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/influxdb.html">influxdb</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="Before you can build a retrieval system, you need to understand what embeddings are and why they exist. Skip this and the rest of RAG won&#39;t make sense — you&#39;ll be configuring things without knowing what they do. What an embedding is An embedding is a list of numbers that represents …" />
+<meta name="keywords" content="GenAI, LLM, LangChain, Embeddings, RAG, Vector Search, Python, AI Engineering">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="Embeddings Explained for LangChain Beginners"/>
+  <meta property="og:description" content="Before you can build a retrieval system, you need to understand what embeddings are and why they exist. Skip this and the rest of RAG won&#39;t make sense — you&#39;ll be configuring things without knowing what they do. What an embedding is An embedding is a list of numbers that represents …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/embeddings-explained-langchain-beginners.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-07-30 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="GenAI"/>
+  <meta property="article:tag" content="GenAI"/>
+  <meta property="article:tag" content="LLM"/>
+  <meta property="article:tag" content="LangChain"/>
+  <meta property="article:tag" content="Embeddings"/>
+  <meta property="article:tag" content="RAG"/>
+  <meta property="article:tag" content="Vector Search"/>
+  <meta property="article:tag" content="Python"/>
+  <meta property="article:tag" content="AI Engineering"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; Embeddings Explained for LangChain Beginners</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="embeddings-explained-langchain-beginners">Embeddings Explained for LangChain Beginners</h1>
+    <p>
+      Posted on Thu 30 July 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/genai.html">GenAI</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Before you can build a retrieval system, you need to understand what embeddings are and why they exist. Skip this and the rest of RAG won't make sense — you'll be configuring things without knowing what they do.</p>
+<h2>What an embedding is</h2>
+<p>An embedding is a list of numbers that represents the meaning of a piece of text. A sentence, a paragraph, a document — each one gets converted into a fixed-length vector of floats, typically hundreds or thousands of dimensions long.</p>
+<p>The useful property: texts that mean similar things end up with vectors that are close together in that high-dimensional space. "The cat sat on the mat" and "A feline rested on the rug" will have similar embeddings. "Stock market futures" will be far away from both.</p>
+<p>This is what makes semantic search possible. You're not matching keywords — you're measuring meaning distance.</p>
+<h2>Why LangChain needs them</h2>
+<p>LangChain's retrieval pipeline works like this:</p>
+<ol>
+<li>Split documents into chunks</li>
+<li>Embed each chunk into a vector</li>
+<li>Store those vectors in a vector database</li>
+<li>At query time, embed the user's question</li>
+<li>Find the chunks whose vectors are closest to the question vector</li>
+<li>Pass those chunks to the LLM as context</li>
+</ol>
+<p>Steps 2 and 4 are where embeddings come in. The same embedding model has to handle both — if you embed your documents with one model and your queries with another, the vectors live in different spaces and the similarity search breaks.</p>
+<h2>Using embeddings in LangChain</h2>
+<p>LangChain wraps embedding models behind a common interface. Here's the OpenAI embedder:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain_openai</span> <span class="kn">import</span> <span class="n">OpenAIEmbeddings</span>
+
+<span class="n">embedder</span> <span class="o">=</span> <span class="n">OpenAIEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;text-embedding-3-small&quot;</span><span class="p">)</span>
+
+<span class="c1"># Embed a single query</span>
+<span class="n">query_vector</span> <span class="o">=</span> <span class="n">embedder</span><span class="o">.</span><span class="n">embed_query</span><span class="p">(</span><span class="s2">&quot;What is gradient descent?&quot;</span><span class="p">)</span>
+
+<span class="c1"># Embed a list of documents</span>
+<span class="n">doc_vectors</span> <span class="o">=</span> <span class="n">embedder</span><span class="o">.</span><span class="n">embed_documents</span><span class="p">([</span>
+    <span class="s2">&quot;Gradient descent is an optimization algorithm.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Neural networks learn by adjusting weights.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Python is a general-purpose programming language.&quot;</span>
+<span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">query_vector</span><span class="p">))</span>       <span class="c1"># 1536 for text-embedding-3-small</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">doc_vectors</span><span class="p">))</span>        <span class="c1"># 3 vectors</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">doc_vectors</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>     <span class="c1"># 1536 floats per vector</span>
+</code></pre></div>
+
+<p><code>embed_query</code> is for single inputs at retrieval time. <code>embed_documents</code> is for batching your corpus during indexing. The distinction is minor — some models apply different preprocessing to each — but it's the correct way to call the interface.</p>
+<h2>Using a local embedding model</h2>
+<p>You don't need an API for embeddings. HuggingFace models run locally and are free.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain_huggingface</span> <span class="kn">import</span> <span class="n">HuggingFaceEmbeddings</span>
+
+<span class="n">embedder</span> <span class="o">=</span> <span class="n">HuggingFaceEmbeddings</span><span class="p">(</span><span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;sentence-transformers/all-MiniLM-L6-v2&quot;</span><span class="p">)</span>
+
+<span class="n">vector</span> <span class="o">=</span> <span class="n">embedder</span><span class="o">.</span><span class="n">embed_query</span><span class="p">(</span><span class="s2">&quot;How do transformers work?&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vector</span><span class="p">))</span>  <span class="c1"># 384</span>
+</code></pre></div>
+
+<p><code>all-MiniLM-L6-v2</code> is a solid starting point — small, fast, and good enough for most tasks. The vectors are 384-dimensional instead of 1536, which means smaller storage and faster search at the cost of some precision.</p>
+<p>For production use cases where accuracy matters more than latency or cost, <code>text-embedding-3-large</code> from OpenAI or <code>bge-large-en-v1.5</code> from BAAI are worth testing.</p>
+<h2>What similarity actually means</h2>
+<p>Once you have vectors, you need a way to measure how close two of them are. The two most common measures:</p>
+<p><strong>Cosine similarity</strong> — measures the angle between vectors. Two vectors pointing in the same direction score 1.0, regardless of their magnitude. This is the default for most embedding models because it handles texts of different lengths gracefully.</p>
+<p><strong>Dot product</strong> — measures both direction and magnitude. Faster to compute, but sensitive to vector scale. Some models (like OpenAI's) are trained to use dot product — check the model docs before assuming cosine is correct.</p>
+<p>In practice, LangChain and most vector databases handle this for you. But knowing which one your retriever uses matters when you're debugging why certain results rank unexpectedly.</p>
+<h2>Embeddings are frozen at index time</h2>
+<p>One thing that trips people up: the embedding model doesn't run at query time on your stored documents. You embed documents once, store the vectors, and those vectors stay fixed. The model only runs again when you embed a new query or add new documents.</p>
+<p>This means if you switch embedding models after indexing, you have to re-embed your entire document store. The old vectors and new query vectors are incompatible — they live in different spaces. Build your pipeline with a specific model chosen early, or you'll be re-indexing a lot.</p>
+<h2>A complete example</h2>
+<p>Here's the full flow from documents to query — embeddings included:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain_openai</span> <span class="kn">import</span> <span class="n">OpenAIEmbeddings</span>
+<span class="kn">from</span> <span class="nn">langchain.vectorstores</span> <span class="kn">import</span> <span class="n">FAISS</span>
+<span class="kn">from</span> <span class="nn">langchain.text_splitter</span> <span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="c1"># Your raw text</span>
+<span class="n">documents</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;LangChain is a framework for building LLM applications.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;FAISS is a library for efficient vector similarity search.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Embeddings convert text into numerical vectors.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;RAG combines retrieval with language model generation.&quot;</span>
+<span class="p">]</span>
+
+<span class="c1"># Split (skip for short texts, but good practice)</span>
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">create_documents</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># Embed and store</span>
+<span class="n">embedder</span> <span class="o">=</span> <span class="n">OpenAIEmbeddings</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;text-embedding-3-small&quot;</span><span class="p">)</span>
+<span class="n">vectorstore</span> <span class="o">=</span> <span class="n">FAISS</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="n">embedder</span><span class="p">)</span>
+
+<span class="c1"># Query</span>
+<span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;What is RAG?&quot;</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">similarity_search</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">page_content</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>FAISS.from_documents</code> calls <code>embed_documents</code> under the hood and builds the index. <code>similarity_search</code> calls <code>embed_query</code> on your question, then finds the closest vectors. The LLM step would come after — you pass <code>results</code> as context into a prompt.</p>
+<h2>Choosing an embedding model</h2>
+<p>A few things to weigh:</p>
+<ul>
+<li><strong>Dimension size</strong> — higher dimensions capture more nuance but cost more storage and compute. 384 is fine for prototypes; 1536 or 3072 for production.</li>
+<li><strong>Max input tokens</strong> — most models cap at 512 or 8192 tokens per chunk. Chunks longer than the cap get silently truncated. Know your model's limit before indexing.</li>
+<li><strong>Domain fit</strong> — general models handle general text well. For legal, medical, or code-heavy corpora, look for domain-specific models or test a few before committing.</li>
+<li><strong>Cost</strong> — local models are free to run. API-based models charge per token. At scale, that adds up.</li>
+</ul>
+<p>The embedding layer looks like configuration. It's actually one of the most load-bearing decisions in a RAG pipeline.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/genai.html">GenAI</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/llm.html">LLM</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/langchain.html">LangChain</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/embeddings.html">Embeddings</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/rag.html">RAG</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/vector-search.html">Vector Search</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/python.html">Python</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/ai-engineering.html">AI Engineering</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="When students or junior developers compare two databases, they usually look for a single winner. That is the wrong way to think about backend infrastructure. Choosing between TimescaleDB and InfluxDB comes down to what else your application needs to do besides storing timestamps. Dimension TimescaleDB InfluxDB (v3) Core Foundation PostgreSQL …" />
+<meta name="keywords" content="Data Engineering, Databases, timescaledb, influxdb, system-design">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="TimescaleDB vs. InfluxDB: Which One Should You Actually Pick?"/>
+  <meta property="og:description" content="When students or junior developers compare two databases, they usually look for a single winner. That is the wrong way to think about backend infrastructure. Choosing between TimescaleDB and InfluxDB comes down to what else your application needs to do besides storing timestamps. Dimension TimescaleDB InfluxDB (v3) Core Foundation PostgreSQL …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/timescaledb-vs-influxdb-which-one-should-you-actually-pick.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-12 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="Data Engineering"/>
+  <meta property="article:tag" content="Data Engineering"/>
+  <meta property="article:tag" content="Databases"/>
+  <meta property="article:tag" content="timescaledb"/>
+  <meta property="article:tag" content="influxdb"/>
+  <meta property="article:tag" content="system-design"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; TimescaleDB vs. InfluxDB: Which One Should You Actually Pick?</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="timescaledb-vs-influxdb-which-one-should-you-actually-pick">TimescaleDB vs. InfluxDB: Which One Should You Actually Pick?</h1>
+    <p>
+      Posted on Sat 12 December 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/data-engineering.html">Data Engineering</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>When students or junior developers compare two databases, they usually look for a single winner. That is the wrong way to think about backend infrastructure.</p>
+<p>Choosing between <strong>TimescaleDB</strong> and <strong>InfluxDB</strong> comes down to what else your application needs to do besides storing timestamps.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">TimescaleDB</th>
+<th style="text-align: left;">InfluxDB (v3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Core Foundation</strong></td>
+<td style="text-align: left;">PostgreSQL extension (C)</td>
+<td style="text-align: left;">Standalone engine (Rust + Apache Arrow/Parquet)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Query Language</strong></td>
+<td style="text-align: left;">Full PostgreSQL <strong>SQL</strong> + Hyperfunctions</td>
+<td style="text-align: left;"><strong>SQL</strong> (DataFusion) &amp; <strong>InfluxQL</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Storage Format</strong></td>
+<td style="text-align: left;">Rowstore (recent) $\rightarrow$ Compressed Columnar chunks</td>
+<td style="text-align: left;">In-memory Arrow buffer $\rightarrow$ <strong>Apache Parquet</strong> on disk/S3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Relational JOINs</strong></td>
+<td style="text-align: left;"><strong>First-class</strong> (join metrics with user/device tables)</td>
+<td style="text-align: left;"><strong>Not designed</strong> for relational schemas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Updates &amp; Backfills</strong></td>
+<td style="text-align: left;">Standard row-level <code>UPDATE</code> / <code>DELETE</code> supported</td>
+<td style="text-align: left;">Append-heavy; deletes are partition/retention-based</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>High Cardinality</strong></td>
+<td style="text-align: left;">Good, with careful composite indexing</td>
+<td style="text-align: left;"><strong>Built for extreme cardinality</strong> out of the box</td>
+</tr>
+</tbody>
+</table>
+<h2>Difference #1: Extending a database vs. building a dedicated pipeline</h2>
+<p><strong>TimescaleDB</strong> — A PostgreSQL extension that brings automated time-partitioning, columnar compression, and continuous aggregates into a full transactional database.</p>
+<p><strong>InfluxDB 3</strong> — A standalone telemetry engine built in Rust around in-memory Apache Arrow buffers and Apache Parquet files on object storage.</p>
+<p>One extends a general-purpose relational database; the other is a specialized engine built purely for high-volume metric ingestion and analytical scans.</p>
+<h2>Difference #2: Relational data and SQL JOINs</h2>
+<p>Suppose you are building an energy-monitoring SaaS application. You have a <code>readings</code> table logging voltage every second, and a <code>customers</code> table storing billing tiers, alert thresholds, and physical addresses.</p>
+<ul>
+<li><strong>In TimescaleDB</strong> — Both tables live inside the exact same PostgreSQL database. You write one standard SQL <code>JOIN</code> to pull voltage spikes alongside customer contact details and billing plans.</li>
+<li><strong>In InfluxDB</strong> — There are no relational customer tables or foreign keys. You store customer profiles in PostgreSQL or MongoDB, store raw sensor telemetry in InfluxDB, and stitch the two datasets together in your application layer.</li>
+</ul>
+<h2>Difference #3: Updates, late-arriving backfills, and mutability</h2>
+<p>In real-world IoT deployments, edge devices frequently lose internet connectivity and dump batches of delayed readings hours later—or send faulty values that need correction.</p>
+<p>TimescaleDB supports standard row-level <code>UPDATE</code>, <code>UPSERT</code>, and <code>DELETE</code> operations cleanly, even across older chunks that have already been compressed into columnar format. InfluxDB 3 is optimized for immutable, append-only ingestion; modifying individual historical points inside compacted Parquet files is much heavier than dropping whole time partitions via retention rules.</p>
+<h2>Difference #4: High cardinality and pure ingestion throughput</h2>
+<p>If your system monitors 50,000 short-lived Kubernetes containers spinning up and terminating every minute—each generating a unique container ID—InfluxDB 3 handles that extreme tag cardinality natively because tags become dictionary-encoded Parquet columns rather than massive RAM indexes.</p>
+<p>TimescaleDB handles moderate-to-high cardinality well when paired with composite indexes, but unbounded tag explosions require careful index design so memory usage stays predictable.</p>
+<h2>The honest decision rule</h2>
+<blockquote>
+<p>Before committing to either database for a project, draw your schema on paper first: if you see more than three relational tables that need to join directly with your timestamped metrics, start with TimescaleDB.</p>
+</blockquote>
+<ul>
+<li><strong>Pick TimescaleDB</strong> if you are building a full-stack application (SaaS, fintech, smart-device dashboard) where time-series metrics belong right next to relational user, device, and billing tables, or if your team already runs PostgreSQL and wants to avoid managing two separate databases.</li>
+<li><strong>Pick InfluxDB</strong> if you are building a dedicated observability, DevOps monitoring, or industrial IoT telemetry pipeline ingesting massive streams of metrics that will eventually be analyzed directly in Parquet-compatible tools like DuckDB, Pandas, or Spark.</li>
+</ul>
+<hr>
+<h3>Verification &amp; Sources (Not for Publishing)</h3>
+<ul>
+<li><strong>TimescaleDB Capabilities:</strong> Tiger Data Documentation — <em>Hypertables</em>, <em>Hypercore Compression</em>, and <em>PostgreSQL Compatibility</em> (2025/2026).</li>
+<li><strong>InfluxDB 3 Capabilities:</strong> InfluxData Documentation — <em>InfluxDB 3 Architecture</em> &amp; <em>Querying with SQL and InfluxQL</em> (Oct 2026).</li>
+</ul>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/data-engineering.html">Data Engineering</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/databases.html">Databases</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/timescaledb.html">timescaledb</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/influxdb.html">influxdb</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/system-design.html">system-design</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>

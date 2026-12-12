@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="When you build a retrieval-augmented system, most of the tuning work happens before the LLM ever sees a document. How you split text determines what gets retrieved — and bad splits mean bad answers, even with a great model. The problem with long documents LLMs have a context window. You can&#39;t …" />
+<meta name="keywords" content="GenAI, LLM, LangChain, RAG, Text Splitters, Chunking, Python, AI Engineering">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="Text Splitters Explained: Why Chunking Strategy Matters"/>
+  <meta property="og:description" content="When you build a retrieval-augmented system, most of the tuning work happens before the LLM ever sees a document. How you split text determines what gets retrieved — and bad splits mean bad answers, even with a great model. The problem with long documents LLMs have a context window. You can&#39;t …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/text-splitters-chunking-strategy.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-07-30 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="GenAI"/>
+  <meta property="article:tag" content="GenAI"/>
+  <meta property="article:tag" content="LLM"/>
+  <meta property="article:tag" content="LangChain"/>
+  <meta property="article:tag" content="RAG"/>
+  <meta property="article:tag" content="Text Splitters"/>
+  <meta property="article:tag" content="Chunking"/>
+  <meta property="article:tag" content="Python"/>
+  <meta property="article:tag" content="AI Engineering"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; Text Splitters Explained: Why Chunking Strategy Matters</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="text-splitters-chunking-strategy">Text Splitters Explained: Why Chunking Strategy Matters</h1>
+    <p>
+      Posted on Thu 30 July 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/genai.html">GenAI</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>When you build a retrieval-augmented system, most of the tuning work happens before the LLM ever sees a document. How you split text determines what gets retrieved — and bad splits mean bad answers, even with a great model.</p>
+<h2>The problem with long documents</h2>
+<p>LLMs have a context window. You can't dump a 50-page PDF into a prompt. So you split it into chunks, embed each chunk, store them in a vector database, and retrieve the most relevant ones at query time.</p>
+<p>The question is: how do you split? Cut in the wrong place and you get chunks that are missing context, start mid-sentence, or bury the answer across a boundary where no single retrieval will find it. The model can only work with what you hand it.</p>
+<h2>CharacterTextSplitter</h2>
+<p>The most basic option. It splits on a character — usually a newline or a space — and tries to keep chunks under a specified size.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain.text_splitter</span> <span class="kn">import</span> <span class="n">CharacterTextSplitter</span>
+
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">CharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">separator</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span>
+<span class="p">)</span>
+
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">your_text</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>chunk_size</code> controls how big each chunk gets (in characters). <code>chunk_overlap</code> is how much text repeats between adjacent chunks — this matters because answers sometimes straddle a boundary, and overlap gives the retriever a chance to catch them.</p>
+<p>It works. It's also blunt. A <code>\n</code> split doesn't know whether it's cutting between paragraphs or in the middle of a table.</p>
+<h2>RecursiveCharacterTextSplitter</h2>
+<p>This is the one LangChain recommends by default — and for good reason. Instead of one separator, it tries a list of them in order: <code>["\n\n", "\n", " ", ""]</code>. It starts with paragraph breaks, falls back to line breaks, then words, then characters.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain.text_splitter</span> <span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span>
+
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">(</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span>
+<span class="p">)</span>
+
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">your_text</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The result is chunks that respect natural text structure wherever possible. A paragraph that fits under the size limit stays together. Only when it's too big does the splitter go finer. That behavior makes retrieved chunks far more coherent than character-level splits.</p>
+<p>Use this as your starting point for most plain-text documents.</p>
+<h2>TokenTextSplitter</h2>
+<p><code>CharacterTextSplitter</code> measures chunk size in characters. But LLMs charge for tokens, and token count doesn't map cleanly to character count — especially across languages, code, or punctuation-heavy text.</p>
+<p><code>TokenTextSplitter</code> measures in tokens instead.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain.text_splitter</span> <span class="kn">import</span> <span class="n">TokenTextSplitter</span>
+
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">TokenTextSplitter</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">your_text</span><span class="p">)</span>
+</code></pre></div>
+
+<p>When your context window budget is tight and you're working with text that has variable token density — technical docs, mixed-language content, code — this gives you more precise control.</p>
+<h2>MarkdownHeaderTextSplitter</h2>
+<p>Structure-aware splitting. For Markdown documents, this one splits on headers (<code>#</code>, <code>##</code>, <code>###</code>) and carries the header metadata into each chunk.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain.text_splitter</span> <span class="kn">import</span> <span class="n">MarkdownHeaderTextSplitter</span>
+
+<span class="n">headers_to_split_on</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;#&quot;</span><span class="p">,</span> <span class="s2">&quot;Header 1&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;##&quot;</span><span class="p">,</span> <span class="s2">&quot;Header 2&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;###&quot;</span><span class="p">,</span> <span class="s2">&quot;Header 3&quot;</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">MarkdownHeaderTextSplitter</span><span class="p">(</span><span class="n">headers_to_split_on</span><span class="o">=</span><span class="n">headers_to_split_on</span><span class="p">)</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">your_markdown</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Each chunk knows which section it came from. When you store these in a vector database, you can filter by section at retrieval time or include the header in the chunk text so the LLM has context about where the content lives.</p>
+<p>Good fit for technical documentation, wikis, or any structured Markdown corpus.</p>
+<h2>PythonCodeTextSplitter / Language splitters</h2>
+<p>Code has its own structure — functions, classes, blocks. Splitting it on character count will cut through function definitions and break the semantic unit the retriever should be working with.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain.text_splitter</span> <span class="kn">import</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="p">,</span> <span class="n">Language</span>
+
+<span class="n">splitter</span> <span class="o">=</span> <span class="n">RecursiveCharacterTextSplitter</span><span class="o">.</span><span class="n">from_language</span><span class="p">(</span>
+    <span class="n">language</span><span class="o">=</span><span class="n">Language</span><span class="o">.</span><span class="n">PYTHON</span><span class="p">,</span>
+    <span class="n">chunk_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">chunk_overlap</span><span class="o">=</span><span class="mi">50</span>
+<span class="p">)</span>
+
+<span class="n">chunks</span> <span class="o">=</span> <span class="n">splitter</span><span class="o">.</span><span class="n">split_text</span><span class="p">(</span><span class="n">your_python_code</span><span class="p">)</span>
+</code></pre></div>
+
+<p>LangChain supports multiple languages here — Python, JS, Markdown, HTML, and others. The splitter knows the syntax boundaries for each and tries to keep logical units intact.</p>
+<h2>Why chunk_overlap matters</h2>
+<p>Every splitter has a <code>chunk_overlap</code> parameter and it's worth taking seriously. If your chunks are 500 characters with zero overlap, a sentence that starts at character 495 of one chunk and ends at character 10 of the next is effectively unfindable — no single retrieved chunk contains it whole.</p>
+<p>Overlap duplicates some text across adjacent chunks so that boundary content shows up fully in at least one of them. A 10–20% overlap is a reasonable default. Bigger overlaps help retrieval quality but increase your vector store size and embedding cost.</p>
+<h2>The actual impact on retrieval quality</h2>
+<p>Chunking strategy doesn't change what the LLM knows — it changes what the retriever can find. A model can only answer from what gets passed to it. If the relevant passage is split across two chunks and only one is retrieved, you get a partial answer or no answer. If chunks are too large, retrieved content is noisy and the signal gets buried.</p>
+<p>Most RAG failures that look like model failures are actually retrieval failures. And most retrieval failures trace back to chunking. Get this layer right before you start tuning embeddings or prompts.</p>
+<p>A reasonable starting point: <code>RecursiveCharacterTextSplitter</code> with <code>chunk_size=500</code>, <code>chunk_overlap=50</code>, then look at what your actual retrieved chunks contain. If the model keeps missing things that are clearly in the document, the chunk boundary is usually why.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/genai.html">GenAI</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/llm.html">LLM</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/langchain.html">LangChain</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/rag.html">RAG</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/text-splitters.html">Text Splitters</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/chunking.html">Chunking</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/python.html">Python</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/ai-engineering.html">AI Engineering</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>

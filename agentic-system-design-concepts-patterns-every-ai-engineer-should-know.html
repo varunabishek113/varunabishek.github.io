@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="Building reliable AI agents isn&#39;t just about picking the right model — it&#39;s about the patterns you wire around it. Here&#39;s a concise reference of 15 agentic system design concepts worth knowing. Two lines each — just enough to understand what they do and why they matter. Resilience &amp; Failure Isolation Agent Circuit …" />
+<meta name="keywords" content="GenAI, AI-agents, LLM, agentic-systems, design-patterns, reliability">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="Agentic System Design Concepts - Patterns Every AI Engineer Should Know"/>
+  <meta property="og:description" content="Building reliable AI agents isn&#39;t just about picking the right model — it&#39;s about the patterns you wire around it. Here&#39;s a concise reference of 15 agentic system design concepts worth knowing. Two lines each — just enough to understand what they do and why they matter. Resilience &amp; Failure Isolation Agent Circuit …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/agentic-system-design-concepts-patterns-every-ai-engineer-should-know.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-04-11 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="GenAI"/>
+  <meta property="article:tag" content="GenAI"/>
+  <meta property="article:tag" content="AI-agents"/>
+  <meta property="article:tag" content="LLM"/>
+  <meta property="article:tag" content="agentic-systems"/>
+  <meta property="article:tag" content="design-patterns"/>
+  <meta property="article:tag" content="reliability"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; Agentic System Design Concepts - Patterns Every AI Engineer Should Know</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="agentic-system-design-concepts-patterns-every-ai-engineer-should-know">Agentic System Design Concepts - Patterns Every AI Engineer Should Know</h1>
+    <p>
+      Posted on Sat 11 April 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/genai.html">GenAI</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Building reliable AI agents isn't just about picking the right model — it's about the patterns you wire around it. Here's a concise reference of 15 agentic system design concepts worth knowing. Two lines each — just enough to understand what they do and why they matter.</p>
+<h2>Resilience &amp; Failure Isolation</h2>
+<p><strong>Agent Circuit Breaker</strong> — Prevents cascading failures by halting agent execution when downstream services or tools are repeatedly failing. Borrowed from distributed systems engineering, it stops a single broken tool from dragging the entire agent pipeline down.</p>
+<p><strong>Blast Radius Limiter</strong> — Restricts the impact of an agent failure to a defined scope so it can't propagate across the system. Think of it as a blast door: when something goes wrong, the damage stays local.</p>
+<p><strong>Dead Letter Queue for Agents</strong> — A holding area where failed or unprocessable agent tasks are parked for later inspection instead of silently dropped. It gives you a recoverable audit trail when tasks fall through the cracks at runtime.</p>
+<h2>Control Flow &amp; Decision Quality</h2>
+<p><strong>Orchestrator vs Choreography</strong> — Defines whether agent interactions are centrally directed (orchestrator controls all moves) or emergent (agents react to events and coordinate peer-to-peer). The choice shapes coupling, debuggability, and how gracefully the system degrades.</p>
+<p><strong>Confidence Threshold Gate</strong> — Ensures an agent only takes action when its internal confidence in a decision clears a defined threshold. A simple but powerful reliability lever: low-confidence branches pause for human review rather than guessing forward.</p>
+<p><strong>Replanning Loop</strong> — Allows agents to re-evaluate their plan mid-execution when context changes or a step fails, rather than continuing blindly on a stale plan. Essential for long-horizon tasks where the environment isn't static.</p>
+<p><strong>Human Escalation Protocol</strong> — Provides a structured mechanism for agents to hand off to a human when they're stuck, uncertain, or handling high-stakes decisions. It's not a failure mode — it's a designed off-ramp.</p>
+<h2>Tool Invocation Reliability</h2>
+<p><strong>Idempotent Tool Calls</strong> — Ensures that a tool can be called multiple times with the same inputs without producing unintended side effects. Critical in agentic pipelines where retries happen frequently due to timeouts or partial failures.</p>
+<p><strong>Tool Invocation Timeout</strong> — Prevents agents from blocking indefinitely on a tool that is slow or unresponsive, forcing a graceful fallback or retry. Without this, a single flaky API can freeze an entire agent run.</p>
+<p><strong>Context Window Checkpointing</strong> — Periodically saves the agent's progress so it can resume from a known-good state rather than restarting from scratch after a context overflow or crash. Especially important for long-running, multi-step tasks.</p>
+<h2>Infrastructure &amp; Routing</h2>
+<p><strong>LLM Gateway Pattern</strong> — A single abstraction layer that manages all LLM API calls, handling routing, rate limiting, retries, and observability in one place. It decouples agent logic from model-specific SDKs, making provider swaps painless.</p>
+<p><strong>Semantic Caching</strong> — Stores LLM responses keyed on semantic meaning rather than exact input strings, so similar queries hit the cache even when phrased differently. Reduces latency and cost without sacrificing answer quality.</p>
+<p><strong>Multi-Agent State Sync</strong> — Maintains a consistent shared state across multiple agents working in parallel or in sequence. Without it, agents operating on stale or divergent state produce contradictory or redundant outputs.</p>
+<h2>Observability &amp; Deployment</h2>
+<p><strong>Agentic Observability Tracing</strong> — Tracks every decision, tool call, handoff, and LLM interaction across an agent run, producing a full execution trace for debugging and performance analysis. The difference between guessing why something failed and knowing.</p>
+<p><strong>Canary Agent Deployment</strong> — Rolls out a new agent version to a small slice of production traffic before full release, allowing you to compare behavior and catch regressions with limited blast radius. Applies standard software deployment discipline to the agent layer.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/genai.html">GenAI</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/ai-agents.html">AI-agents</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/llm.html">LLM</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/agentic-systems.html">agentic-systems</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/design-patterns.html">design-patterns</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/reliability.html">reliability</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>

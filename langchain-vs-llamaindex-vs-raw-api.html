@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="Three ways to build with LLMs. Each makes different tradeoffs, and picking the wrong one early costs you time when the project grows. This isn&#39;t a ranking — it&#39;s a map of when each tool actually fits. Raw API calls Direct calls to OpenAI, Anthropic, Gemini, or any provider. No framework …" />
+<meta name="keywords" content="GenAI, LLM, LangChain, LlamaIndex, API, Python, Architecture">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="LangChain vs. LlamaIndex vs. Raw API Calls — When to Use What"/>
+  <meta property="og:description" content="Three ways to build with LLMs. Each makes different tradeoffs, and picking the wrong one early costs you time when the project grows. This isn&#39;t a ranking — it&#39;s a map of when each tool actually fits. Raw API calls Direct calls to OpenAI, Anthropic, Gemini, or any provider. No framework …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/langchain-vs-llamaindex-vs-raw-api.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-08-19 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="GenAI"/>
+  <meta property="article:tag" content="GenAI"/>
+  <meta property="article:tag" content="LLM"/>
+  <meta property="article:tag" content="LangChain"/>
+  <meta property="article:tag" content="LlamaIndex"/>
+  <meta property="article:tag" content="API"/>
+  <meta property="article:tag" content="Python"/>
+  <meta property="article:tag" content="Architecture"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; LangChain vs. LlamaIndex vs. Raw API Calls — When to Use What</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="langchain-vs-llamaindex-vs-raw-api">LangChain vs. LlamaIndex vs. Raw API Calls — When to Use What</h1>
+    <p>
+      Posted on Wed 19 August 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/genai.html">GenAI</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Three ways to build with LLMs. Each makes different tradeoffs, and picking the wrong one early costs you time when the project grows. This isn't a ranking — it's a map of when each tool actually fits.</p>
+<h2>Raw API calls</h2>
+<p>Direct calls to OpenAI, Anthropic, Gemini, or any provider. No framework, just HTTP.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">openai</span> <span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;You are a helpful assistant.&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;Explain transformers in one paragraph.&quot;</span><span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+</code></pre></div>
+
+<p><strong>When this fits:</strong>
+- You're doing one thing — a single prompt, a classification call, a rewrite task.
+- You need full control over request structure and don't want a framework deciding how to format things.
+- You're building a lightweight microservice where a framework would add weight for no reason.
+- You're learning. Frameworks abstract the parts you should understand first.</p>
+<p><strong>Where it breaks down:</strong>
+- You start needing RAG. Now you're writing a vector store wrapper, a chunking function, a retrieval loop, and token management yourself.
+- You want conversation memory. Now you're manually tracking message history per session.
+- You want to swap providers. Now you're rewriting every call.</p>
+<p>Raw API calls don't scale to complex pipelines without you rebuilding the things frameworks already built.</p>
+<h2>LangChain</h2>
+<p>LangChain is a general-purpose framework for chaining LLM calls with tools, memory, retrievers, and data loaders. It covers almost every use case — sometimes too broadly.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">langchain_openai</span> <span class="kn">import</span> <span class="n">ChatOpenAI</span>
+<span class="kn">from</span> <span class="nn">langchain.chains</span> <span class="kn">import</span> <span class="n">RetrievalQA</span>
+<span class="kn">from</span> <span class="nn">langchain_community.vectorstores</span> <span class="kn">import</span> <span class="n">Chroma</span>
+<span class="kn">from</span> <span class="nn">langchain_openai</span> <span class="kn">import</span> <span class="n">OpenAIEmbeddings</span>
+
+<span class="n">llm</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-3.5-turbo&quot;</span><span class="p">)</span>
+<span class="n">vectorstore</span> <span class="o">=</span> <span class="n">Chroma</span><span class="p">(</span><span class="n">persist_directory</span><span class="o">=</span><span class="s2">&quot;./db&quot;</span><span class="p">,</span> <span class="n">embedding_function</span><span class="o">=</span><span class="n">OpenAIEmbeddings</span><span class="p">())</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">vectorstore</span><span class="o">.</span><span class="n">as_retriever</span><span class="p">(</span><span class="n">search_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;k&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
+
+<span class="n">chain</span> <span class="o">=</span> <span class="n">RetrievalQA</span><span class="o">.</span><span class="n">from_chain_type</span><span class="p">(</span><span class="n">llm</span><span class="o">=</span><span class="n">llm</span><span class="p">,</span> <span class="n">retriever</span><span class="o">=</span><span class="n">retriever</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">invoke</span><span class="p">({</span><span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="s2">&quot;What does the contract say about late fees?&quot;</span><span class="p">})</span>
+</code></pre></div>
+
+<p><strong>When this fits:</strong>
+- You're building a multi-step pipeline: load → split → embed → retrieve → generate.
+- You need agents — LLMs that pick tools, take actions, and loop based on output.
+- You want memory management handled for you (buffer, window, summary).
+- You're connecting to external tools: web search, APIs, databases, code interpreters.
+- You want to swap LLMs or vector stores without rewriting the whole pipeline.</p>
+<p><strong>Where it breaks down:</strong>
+- Retrieval quality is your primary concern. LangChain supports many retrieval strategies, but tuning them requires working around the abstractions rather than with them.
+- The abstraction layers make debugging harder. When something returns wrong results, the error is often buried three layers deep.
+- LangChain has gone through significant API churn (v0.1 → LCEL → v0.3). Code from tutorials written six months ago may not run without changes.</p>
+<p>LangChain is best when you need breadth — many connected components — and are willing to trade some debuggability for speed of assembly.</p>
+<h2>LlamaIndex</h2>
+<p>LlamaIndex (formerly GPT Index) is purpose-built for indexing and retrieval. Its primitives — nodes, indexes, query engines, retrievers — are designed around document ingestion and high-quality search. LangChain can do RAG; LlamaIndex was built specifically for it.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">llama_index.core</span> <span class="kn">import</span> <span class="n">VectorStoreIndex</span><span class="p">,</span> <span class="n">SimpleDirectoryReader</span>
+
+<span class="c1"># Load and index</span>
+<span class="n">documents</span> <span class="o">=</span> <span class="n">SimpleDirectoryReader</span><span class="p">(</span><span class="s2">&quot;docs/&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">load_data</span><span class="p">()</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">VectorStoreIndex</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># Query</span>
+<span class="n">query_engine</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">as_query_engine</span><span class="p">()</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">query_engine</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;What are the payment terms?&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Four lines. No manual chunking, no retriever config, no chain setup.</p>
+<p><strong>When this fits:</strong>
+- Document Q&amp;A is the core feature, not a component inside a larger pipeline.
+- You need fine-grained retrieval: hierarchical indexes, sub-question decomposition, hybrid search, reranking.
+- You want to index structured data (SQL, JSON, dataframes) alongside unstructured docs.
+- You care about retrieval evaluation — LlamaIndex has built-in evals for this.</p>
+<p><strong>Where it breaks down:</strong>
+- You need agents with complex tool use. LlamaIndex has agents, but LangChain's are more mature and have more integrations.
+- Your pipeline has many non-retrieval components (custom memory, complex branching logic, tool chains). LangChain's LCEL is better suited for composing those.
+- You need a wider ecosystem of third-party integrations. LangChain has more.</p>
+<p>LlamaIndex is better when retrieval quality is what you're optimizing for and the rest of the pipeline is simple.</p>
+<h2>Side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Raw API</th>
+<th>LangChain</th>
+<th>LlamaIndex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learning curve</td>
+<td>Low</td>
+<td>High</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>RAG support</td>
+<td>DIY</td>
+<td>Good</td>
+<td>Excellent</td>
+</tr>
+<tr>
+<td>Agent support</td>
+<td>DIY</td>
+<td>Excellent</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Memory management</td>
+<td>DIY</td>
+<td>Built-in</td>
+<td>Basic</td>
+</tr>
+<tr>
+<td>Retrieval tuning</td>
+<td>DIY</td>
+<td>Moderate</td>
+<td>Deep</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Easy</td>
+<td>Hard</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Ecosystem / integrations</td>
+<td>Provider-specific</td>
+<td>Large</td>
+<td>Growing</td>
+</tr>
+<tr>
+<td>API stability</td>
+<td>Stable</td>
+<td>Churn</td>
+<td>Moderate</td>
+</tr>
+</tbody>
+</table>
+<h2>The real decision flow</h2>
+<p><strong>Start with raw API calls if:</strong> You're learning, prototyping a single prompt interaction, or building something where a framework would be overhead with no benefit.</p>
+<p><strong>Reach for LangChain if:</strong> Your pipeline connects multiple components — loaders, retrievers, tools, memory, agents — and you want the ecosystem to handle the wiring.</p>
+<p><strong>Reach for LlamaIndex if:</strong> Your core problem is document retrieval and Q&amp;A, and you want the best retrieval quality with the least configuration overhead.</p>
+<p><strong>Use both if:</strong> It's more common than you'd think. LangChain for orchestration, LlamaIndex as the retrieval backend. They interoperate:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">llama_index.core</span> <span class="kn">import</span> <span class="n">VectorStoreIndex</span><span class="p">,</span> <span class="n">SimpleDirectoryReader</span>
+<span class="kn">from</span> <span class="nn">langchain_community.retrievers</span> <span class="kn">import</span> <span class="n">LlamaIndexRetriever</span>
+
+<span class="n">documents</span> <span class="o">=</span> <span class="n">SimpleDirectoryReader</span><span class="p">(</span><span class="s2">&quot;docs/&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">load_data</span><span class="p">()</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">VectorStoreIndex</span><span class="o">.</span><span class="n">from_documents</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># Use LlamaIndex&#39;s query engine as a LangChain retriever</span>
+<span class="n">retriever</span> <span class="o">=</span> <span class="n">LlamaIndexRetriever</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">as_query_engine</span><span class="p">())</span>
+</code></pre></div>
+
+<p>The frameworks aren't mutually exclusive. Pick the best tool for each layer of your stack.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/genai.html">GenAI</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/llm.html">LLM</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/langchain.html">LangChain</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/llamaindex.html">LlamaIndex</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/api.html">API</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/python.html">Python</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/architecture.html">Architecture</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>

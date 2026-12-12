@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://varunabishek113.github.io/varunabishek.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/native.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://varunabishek113.github.io/varunabishek.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://varunabishek113.github.io/varunabishek.github.io/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://varunabishek113.github.io/varunabishek.github.io/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Varunabishek Atom">
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Varun Abishek" />
+<meta name="description" content="Most people assume that if you want serious time-series performance, you have to abandon PostgreSQL and learn a completely separate database from scratch. Honestly, that was my assumption too until I looked closely at how TimescaleDB works under the hood. TimescaleDB (developed by Tiger Data) is not a standalone engine …" />
+<meta name="keywords" content="Data Engineering, Databases, timescaledb, postgresql, hypertables">
+
+
+  <meta property="og:site_name" content="Varunabishek"/>
+  <meta property="og:title" content="Inside TimescaleDB: How PostgreSQL Learns to Handle Billions of Rows"/>
+  <meta property="og:description" content="Most people assume that if you want serious time-series performance, you have to abandon PostgreSQL and learn a completely separate database from scratch. Honestly, that was my assumption too until I looked closely at how TimescaleDB works under the hood. TimescaleDB (developed by Tiger Data) is not a standalone engine …"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://varunabishek113.github.io/varunabishek.github.io/inside-timescaledb-how-postgresql-learns-to-handle-billions-of-rows.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-12 00:00:00+05:30"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://varunabishek113.github.io/varunabishek.github.io/author/varun-abishek.html">
+  <meta property="article:section" content="Data Engineering"/>
+  <meta property="article:tag" content="Data Engineering"/>
+  <meta property="article:tag" content="Databases"/>
+  <meta property="article:tag" content="timescaledb"/>
+  <meta property="article:tag" content="postgresql"/>
+  <meta property="article:tag" content="hypertables"/>
+  <meta property="og:image" content="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png">
+
+  <title>Varunabishek &ndash; Inside TimescaleDB: How PostgreSQL Learns to Handle Billions of Rows</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://varunabishek113.github.io/varunabishek.github.io/">
+      <img src="https://varunabishek113.github.io/varunabishek.github.io/images/varun.png" alt="VarunAbishek" title="VarunAbishek">
+    </a>
+
+    <h1>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/">VarunAbishek</a>
+    </h1>
+
+
+
+
+    <nav>
+      <ul class="list">
+
+          <li>
+            <a target="_self"
+               href="https://varunabishek113.github.io/varunabishek.github.io/pages/about.html">
+              About
+            </a>
+          </li>
+      </ul>
+    </nav>
+
+
+    <ul class="social">
+      <li>
+        <a class="sc-github"
+           href="https://github.com/varunabishek"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="www.linkedin.com/in/varun-abishek-752a33214"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-blog"
+           href="https://articlevil.substack.com/"
+           target="_blank">
+          <i class="fa-brands fa-blog"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-newspaper"
+           href="https://varunabishek.github.io/pynotes/"
+           target="_blank">
+          <i class="fa-brands fa-newspaper"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <br/>
+    <h1 id="inside-timescaledb-how-postgresql-learns-to-handle-billions-of-rows">Inside TimescaleDB: How PostgreSQL Learns to Handle Billions of Rows</h1>
+    <p>
+      Posted on Sat 12 December 2026 in <a href="https://varunabishek113.github.io/varunabishek.github.io/category/data-engineering.html">Data Engineering</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Most people assume that if you want serious time-series performance, you have to abandon PostgreSQL and learn a completely separate database from scratch. Honestly, that was my assumption too until I looked closely at how TimescaleDB works under the hood.</p>
+<p>TimescaleDB (developed by Tiger Data) is not a standalone engine written from scratch. It is an <strong>open-source extension built directly on top of PostgreSQL</strong> that teaches Postgres how to partition, compress, and aggregate time-series workloads without giving up SQL or ACID compliance.</p>
+<h2>What a hypertable actually is</h2>
+<p>Think of a <strong>hypertable</strong> like a giant binder separated into dated folders. To your application code, you are interacting with one single binder. Behind the scenes, every new sheet automatically lands in the exact folder matching its date.</p>
+<p><strong>Hypertable</strong> — A virtual PostgreSQL table that looks and behaves like an ordinary SQL table to your queries and ORM, while managing partitioned child tables behind the scenes.</p>
+<p><strong>Chunks</strong> — The smaller physical child tables that make up a hypertable, automatically split by time intervals (such as one day or one week per chunk) and optionally by a space key like <code>device_id</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sensor_metrics</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">time</span><span class="w">        </span><span class="n">TIMESTAMPTZ</span><span class="w">       </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">device_id</span><span class="w">   </span><span class="nb">TEXT</span><span class="w">              </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">temperature</span><span class="w"> </span><span class="n">DOUBLE</span><span class="w"> </span><span class="k">PRECISION</span><span class="w">  </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">humidity</span><span class="w">    </span><span class="n">DOUBLE</span><span class="w"> </span><span class="k">PRECISION</span><span class="w">  </span><span class="k">NULL</span>
+<span class="p">);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">create_hypertable</span><span class="p">(</span><span class="s1">&#39;sensor_metrics&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">by_range</span><span class="p">(</span><span class="s1">&#39;time&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">&#39;1 day&#39;</span><span class="p">));</span>
+</code></pre></div>
+
+<p>Because each active chunk stays small enough to fit its B-tree indexes entirely inside your server's RAM, insert speeds stay consistently fast even as your total dataset grows into billions of rows.</p>
+<h2>Why chunk exclusion speeds up queries</h2>
+<p>If you query sensor readings from yesterday afternoon on a regular unpartitioned table, PostgreSQL has to scan through indexes covering months of irrelevant history.</p>
+<p>TimescaleDB attaches explicit time constraints to every chunk. When your <code>WHERE</code> clause filters on <code>time &gt;= NOW() - INTERVAL '24 hours'</code>, the query planner immediately skips every chunk outside that window—a mechanism called <strong>chunk exclusion</strong>—and reads only the exact child tables that hold your target data.</p>
+<h2>Hybrid row-columnar storage (Hypercore)</h2>
+<p>Databases usually force a trade-off between row storage (fast for single-row inserts and updates, wasteful on disk) and columnar storage (great for compression and analytical averages, slow for single-row writes).</p>
+<p>TimescaleDB uses a <strong>hybrid row-columnar engine</strong> called Hypercore to give you both:</p>
+<ul>
+<li><strong>Hot data (Rowstore)</strong> — Newly arriving rows land in uncompressed row-oriented chunks so high-speed inserts, late-arriving corrections, and row-level updates stay fast.</li>
+<li><strong>Cold data (Columnstore)</strong> — Once a chunk passes an age threshold you define (for example, older than 7 days), a background policy automatically converts and compresses it into columnar format, shrinking disk space by over 90% while keeping hot and cold chunks queryable in one SQL statement.</li>
+</ul>
+<h2>Continuous aggregates</h2>
+<p>If a live dashboard runs <code>AVG(temperature)</code> across 500 million raw rows every five seconds, your database CPU is going to stall.</p>
+<p>Standard PostgreSQL materialized views solve this partially, but refreshing them forces Postgres to recalculate the <em>entire</em> dataset from scratch every time. <strong>Continuous aggregates</strong> update incrementally—they track only the newly arrived or modified rows since the last refresh and recompute just those specific time buckets.</p>
+<p>Even better, real-time aggregation automatically combines pre-computed historical buckets with brand-new unaggregated rows so your dashboard stays up to the second.</p>
+<h2>Where TimescaleDB has real limits</h2>
+<p>Because it operates inside PostgreSQL, scaling write throughput horizontally across dozens of distributed nodes is much harder than in cloud-native object-store engines.</p>
+<p>You also need to pay attention to licensing: the core Apache 2.0 edition covers basic hypertables, while features like native columnar compression and continuous aggregates sit under the <strong>Timescale License (TSL)</strong>—free to self-host and use inside your own applications, but restricted if you try to offer it as a competing managed database service.</p>
+<blockquote>
+<p>If you already know SQL and want to add telemetry or analytics to a Python or Node.js backend without maintaining a second database system, TimescaleDB lets you keep your relational and time-series data under one roof.</p>
+</blockquote>
+<hr>
+<h3>Verification &amp; Sources (Not for Publishing)</h3>
+<ul>
+<li><strong>Architecture &amp; Hypercore:</strong> Tiger Data Documentation — <em>Hypertables &amp; Chunks</em>, <em>Hybrid Row-Columnar Storage</em>, and <em>Continuous Aggregates</em> (2025/2026).</li>
+<li><strong>Licensing Details:</strong> Tiger Data Docs — <em>Compare TimescaleDB Editions</em> (Apache 2.0 vs. Timescale License, 2026).</li>
+</ul>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/data-engineering.html">Data Engineering</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/databases.html">Databases</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/timescaledb.html">timescaledb</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/postgresql.html">postgresql</a>
+      <a href="https://varunabishek113.github.io/varunabishek.github.io/tag/hypertables.html">hypertables</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy; 2026 Varun Abishek</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a>
+  <span class="footer-separator">|</span>
+  Switch to the <a href="javascript:void(0)" onclick="theme.switch(`dark`)">dark</a> | <a href="javascript:void(0)" onclick="theme.switch(`light`)">light</a> | <a href="javascript:void(0)" onclick="theme.switch(`browser`)">browser</a> theme
+  <script id="dark-theme-script"
+          src="https://varunabishek113.github.io/varunabishek.github.io/theme/dark-theme/dark-theme.min.js"
+          data-enable-auto-detect-theme="True"
+          data-default-theme="light"
+          type="text/javascript">
+  </script>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Varunabishek ",
+  "url" : "https://varunabishek113.github.io/varunabishek.github.io",
+  "image": "https://varunabishek113.github.io/varunabishek.github.io/images/varun.png",
+  "description": ""
+}
+</script>
+</body>
+</html>
